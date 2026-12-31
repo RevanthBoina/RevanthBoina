@@ -31,7 +31,7 @@ BG = "#0A101A"          # slate-navy canvas
 PANEL = "#0F1726"       # crisp flat inner card
 PANEL_ALT = "#142034"   # slightly elevated solid card
 PORTRAIT_BG = "#EDF2FA" # cool light paper frame so shaded ASCII reads richly
-PORTRAIT_INK = "#0D1B2E"# deep navy-ink for ASCII shades
+PORTRAIT_INK = "#06101F"# crisp deep navy-black for high-visibility ASCII shades
 BORDER = "#1F3554"      # solid muted blue hairline
 BLUE = "#3B82F6"        # primary royal blue
 BLUE_DEEP = "#1D4ED8"   # solid deep cobalt
@@ -177,7 +177,7 @@ def hero(stats):
         ascii_rows.append(
             f'<text class="f" style="animation-delay:{0.18 + i * 0.015:.3f}s;animation-duration:.28s" '
             f'xml:space="preserve" x="{well_x + pad}" y="{y:.2f}" fill="{PORTRAIT_INK}" '
-            f'font-size="{font_sz:.2f}" textLength="{art_w}" lengthAdjust="spacing">{escape(line)}</text>'
+            f'font-weight="600" font-size="{font_sz:.2f}" textLength="{art_w}" lengthAdjust="spacing">{escape(line)}</text>'
         )
 
     body = f"""
@@ -225,10 +225,10 @@ def hero(stats):
 
 # ---- 3. Contribution Heatmap ("Every day, in blue") -------------------------
 def heatmap(stats):
-    days = stats["days"]
+    days = stats["days"][-300:]
     first = datetime.date.fromisoformat(days[0]["date"])
     lead = (first.weekday() + 1) % 7
-    cell, step, gx, gy = 12, 15.2, 44, 92
+    cell, step, gx, gy = 15, 18.4, 44, 92
     cells, months, seen = [], [], set()
     for i, day in enumerate(days):
         k = i + lead
@@ -239,21 +239,21 @@ def heatmap(stats):
             months.append((col, dt.strftime("%b")))
         c = day["count"]
         lvl = 0 if c == 0 else (1 if c <= 3 else (2 if c <= 9 else (3 if c <= 20 else 4)))
-        delay = 0.25 + col * 0.014 + row * 0.01
+        delay = 0.25 + col * 0.016 + row * 0.01
         cells.append(
             f'<rect class="p" style="animation-delay:{delay:.2f}s" '
-            f'x="{gx + col * step:.1f}" y="{gy + row * step:.1f}" width="{cell}" height="{cell}" rx="2.5" '
+            f'x="{gx + col * step:.1f}" y="{gy + row * step:.1f}" width="{cell}" height="{cell}" rx="3" '
             f'fill="{HEAT[lvl]}"><title>{day["date"]}: {c}</title></rect>'
         )
     ncols = (len(days) + lead + 6) // 7
-    right = gx + ncols * step - 3.2
+    right = gx + ncols * step - 3.4
     labels = "".join(
         f'<text x="{gx + col * step:.1f}" y="{gy + 7 * step + 18:.1f}" font-family="{MONO}" font-size="12" fill="{MUTED}">{m}</text>'
-        for col, m in months if col < ncols - 14
+        for col, m in months if col < ncols - 12
     )
-    lx = right - len(HEAT) * 14
+    lx = right - len(HEAT) * 15
     legend = "".join(
-        f'<rect x="{lx + i * 14:.1f}" y="{gy + 7 * step + 8:.1f}" width="11" height="11" rx="2.5" fill="{c}"/>'
+        f'<rect x="{lx + i * 15:.1f}" y="{gy + 7 * step + 7:.1f}" width="12" height="12" rx="2.5" fill="{c}"/>'
         for i, c in enumerate(HEAT)
     )
     h = int(gy + 7 * step + 44)
@@ -261,12 +261,12 @@ def heatmap(stats):
 <rect width="{W}" height="{h}" rx="18" fill="{BG}"/>
 <rect x="0.75" y="0.75" width="{W - 1.5}" height="{h - 1.5}" rx="17.25" fill="none" stroke="{BORDER}" stroke-width="1.5"/>
 <text class="r" {d(0.15)} x="44" y="58" font-family="{SERIF}" font-size="38" fill="{TEXT}">Every day, <tspan font-style="italic" fill="{BLUE_SOFT}">in blue</tspan></text>
-<text class="f" {d(0.15)} x="{right:.1f}" y="54" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="0.8" fill="{MUTED}">DAILY SYNC</text>
+<text class="f" {d(0.15)} x="{right:.1f}" y="54" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="0.8" fill="{MUTED}">LAST 300 DAYS</text>
 {''.join(cells)}
 <g class="f" {d(0.85)}>{labels}
 <text x="{lx - 8:.1f}" y="{gy + 7 * step + 18:.1f}" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{MUTED}">less</text>
 {legend}
-<text x="{lx + len(HEAT) * 14 + 4:.1f}" y="{gy + 7 * step + 18:.1f}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">more</text></g>
+<text x="{lx + len(HEAT) * 15 + 4:.1f}" y="{gy + 7 * step + 18:.1f}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">more</text></g>
 """
     write(
         "heatmap.svg",
@@ -330,7 +330,7 @@ def activity(stats):
     body = f"""
 <rect width="{W}" height="{h}" rx="18" fill="{BG}"/>
 <rect x="0.75" y="0.75" width="{W - 1.5}" height="{h - 1.5}" rx="17.25" fill="none" stroke="{BORDER}" stroke-width="1.5"/>
-<text class="f" {d(0.2)} x="44" y="50" font-family="{MONO}" font-size="12" letter-spacing="0.8" fill="{MUTED}">12 MONTHS  &#183;  {repos_n} REPOS</text>
+<text class="f" {d(0.2)} x="44" y="50" font-family="{MONO}" font-size="12" letter-spacing="0.8" fill="{MUTED}">LAST {tot_days} DAYS  &#183;  {repos_n} REPOS</text>
 <text class="r" {d(0.28)} x="42" y="106" font-family="{SERIF}" font-size="56" fill="{TEXT}">{stats["total_contributions"]:,} <tspan font-style="italic" fill="{BLUE_SOFT}">contributions</tspan></text>
 {''.join(bars)}
 <line x1="622" y1="42" x2="622" y2="{h - 42}" stroke="{BORDER}" stroke-width="1"/>

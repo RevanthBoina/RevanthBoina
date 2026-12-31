@@ -52,13 +52,13 @@ def build_ascii_rows(src_path, cols=COLS, rows=ROWS):
     fine = np.asarray(crop.filter(ImageFilter.GaussianBlur(radius=1.0)), dtype=np.float32)
     ridges = np.clip((coarse - fine) / 26.0, 0, 1)
 
-    # Normalize so wall lifts cleanly to pure white while keeping rich suit/hair shades
-    norm = np.clip(arr / max(bg - 14.0, 190.0), 0.0, 1.0)
-    norm = np.power(norm, 0.96)
-    norm = np.clip(norm - 0.20 * ridges, 0.0, 1.0)
+    # Normalize so wall lifts cleanly to pure white while keeping bolder facial/suit shades
+    norm = np.clip(arr / max(bg - 12.0, 190.0), 0.0, 1.0)
+    norm = np.power(norm, 0.82)
+    norm = np.clip(norm - 0.28 * ridges, 0.0, 1.0)
 
     proc = Image.fromarray((norm * 255).astype(np.uint8), mode="L")
-    proc = ImageEnhance.Contrast(proc).enhance(1.16)
+    proc = ImageEnhance.Contrast(proc).enhance(1.30)
     small = proc.resize((cols, rows), Image.LANCZOS)
     px = np.asarray(small, dtype=np.float32) / 255.0
 
@@ -68,10 +68,10 @@ def build_ascii_rows(src_path, cols=COLS, rows=ROWS):
         chars = []
         for x in range(cols):
             lum = float(px[y, x])
-            if lum >= 0.88:
+            if lum >= 0.90:
                 chars.append(" ")
             else:
-                t = 1.0 - (lum / 0.88)
+                t = 1.0 - (lum / 0.90)
                 idx = int(1 + t * (len(RAMP) - 2) + 0.5)
                 idx = max(1, min(len(RAMP) - 1, idx))
                 chars.append(RAMP[idx])

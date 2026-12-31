@@ -97,8 +97,12 @@ def fetch_repos_summary(username):
     }
 
 
+WINDOW_DAYS = int(os.environ.get("WINDOW_DAYS", 300))
+
+
 def main():
-    days = fetch_contributions(USERNAME)
+    all_days = fetch_contributions(USERNAME)
+    days = all_days[-WINDOW_DAYS:]
     cur_streak, long_streak = compute_streaks(days)
     total = sum(d["count"] for d in days)
     active = sum(1 for d in days if d["count"] > 0)

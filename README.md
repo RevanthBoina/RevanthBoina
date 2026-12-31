@@ -21,9 +21,9 @@
   </a>
 </p>
 
-<!-- 3. OVERALL CONTRIBUTIONS -->
-<img width="100%" src="./assets/heatmap.svg" alt="Every day in blue — GitHub contribution graph"/>
-<img width="100%" src="./assets/activity.svg" alt="12-month contributions, streaks, and busiest day"/>
+<!-- 3. OVERALL CONTRIBUTIONS (ROLLING LAST 300 DAYS) -->
+<img width="100%" src="./assets/heatmap.svg" alt="Every day in blue — last 300 days GitHub contribution graph"/>
+<img width="100%" src="./assets/activity.svg" alt="Last 300 days contributions, streaks, and busiest day"/>
 
 <img width="100%" src="./assets/divider.svg" alt=""/>
 
