@@ -1,0 +1,33 @@
+name: Update profile telemetry
+
+on:
+  schedule:
+    - cron: "31 6 * * *"   # ~06:31 UTC daily
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch real GitHub stats (no token required)
+        run: python scripts/fetch_github_stats.py
+
+      - name: Render flat blue SVG profile assets
+        run: python scripts/render_profile.py
+
+      - name: Commit updated profile cards
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh github telemetry [skip ci]"
+          file_pattern: "data/github-stats.json assets/*.svg"
