@@ -22,18 +22,20 @@
 </p>
 
 <!-- 3. OVERALL CONTRIBUTIONS (ROLLING LAST 300 DAYS) -->
-<img width="100%" src="./assets/heatmap.svg" alt="Every day in blue — last 300 days GitHub contribution graph"/>
-<img width="100%" src="./assets/activity.svg" alt="Last 300 days contributions, streaks, and busiest day"/>
+<a href="https://github.com/RevanthBoina?tab=overview"><img width="100%" src="./assets/heatmap.svg" alt="Every day in blue — last 300 days GitHub contribution graph"/></a>
+<a href="https://github.com/RevanthBoina?tab=repositories"><img width="100%" src="./assets/activity.svg" alt="Last 300 days contributions, best streak, and busiest day"/></a>
 
 <img width="100%" src="./assets/divider.svg" alt=""/>
 
 <!-- 4. SNAPSHOT & STACK -->
-<img width="100%" src="./assets/profile-card.svg" alt="CGPA 9.16, 1.4K+ community, 1.3K+ tests, 26 repos, and core stack"/>
+<img width="100%" src="./assets/profile-card.svg" alt="1.4K+ community, 1.3K+ tests, 26 repos, 4 certs, and core stack"/>
 
 <img width="100%" src="./assets/divider.svg" alt=""/>
 
-<!-- 5. FEATURED PROJECTS -->
-<img width="100%" src="./assets/projects-showcase.svg" alt="ANIOb, AgentJobs, SupplierClarity AI, CloudFree-Compute, and 8086 Compiler"/>
+<!-- 5. FEATURED PROJECTS (INDIVIDUAL CLICKABLE CARDS) -->
+<img width="100%" src="./assets/title-projects.svg" alt="Featured projects — tap any card to open"/><br>
+<a href="https://github.com/RevanthBoina/Aniob"><img width="33.333%" src="./assets/proj-aniob.svg" alt="ANIOb — Open-source Android AI agent"/></a><a href="https://agent-jobs-ruby.vercel.app"><img width="33.333%" src="./assets/proj-agentjobs.svg" alt="AgentJobs — Autonomous AI job copilot"/></a><a href="https://supplier-clarity-ai.vercel.app"><img width="33.333%" src="./assets/proj-supplier.svg" alt="SupplierClarity AI — Real-ESRGAN image upscaler"/></a><br>
+<a href="https://github.com/RevanthBoina/CloudFree-Compute"><img width="33.333%" src="./assets/proj-cloudfree.svg" alt="CloudFree-Compute — BYO-Kaggle mobile AI studio"/></a><a href="https://revanthboina.github.io/Online-8086-smart-compiler/compile/"><img width="33.333%" src="./assets/proj-8086.svg" alt="8086 Compiler — Rust/WASM simulator"/></a><a href="https://www.linkedin.com/in/revanth-boina"><img width="33.333%" src="./assets/proj-honors.svg" alt="Honors and certifications"/></a>
 
 </div>
 
@@ -50,7 +52,7 @@
 | **CloudFree-Compute** — BYO-Kaggle mobile AI studio | React Native, Expo, TanStack | [Repo](https://github.com/RevanthBoina/CloudFree-Compute) |
 | **8086 Smart Compiler** — Rust/WASM simulator (paper under review) | Rust, WebAssembly, React | [Repo](https://github.com/RevanthBoina/Online-8086-smart-compiler) · [Live](https://revanthboina.github.io/Online-8086-smart-compiler/compile/) |
 
-**Also:** AI/ML Engineer Intern at **SmartBridge × APSCHE** (May–Jul 2026) · B.Tech CSE, **SRM University-AP** (2024–2028, **9.16/10**) · **MongoDB Certified Associate Developer** · **LangChain: Deep Agents** · **Coursera Advanced Java** · **Finlatics Business Analyst** · [Credit-card-Auto-Approval-prediction](https://github.com/RevanthBoina/Credit-card-Auto-Approval-prediction) · [TRACE](https://github.com/RevanthBoina/TRACE) · [ClassRoomAllocation](https://github.com/RevanthBoina/ClassRoomAllocation)
+**Also:** AI/ML Engineer Intern at **SmartBridge × APSCHE** (May–Jul 2026) · B.Tech CSE, **SRM University-AP** (2024–2028) · **MongoDB Certified Associate Developer** · **LangChain: Deep Agents** · **Coursera Advanced Java** · **Finlatics Business Analyst** · [Credit-card-Auto-Approval-prediction](https://github.com/RevanthBoina/Credit-card-Auto-Approval-prediction) · [TRACE](https://github.com/RevanthBoina/TRACE) · [ClassRoomAllocation](https://github.com/RevanthBoina/ClassRoomAllocation)
 
 </details>
 
@@ -59,12 +61,12 @@
 <img width="100%" src="./assets/divider.svg" alt=""/>
 
 <!-- 6. LEADERSHIP -->
-<img width="100%" src="./assets/community-banner.svg" alt="President, Unstop Igniters Club"/>
+<a href="https://www.linkedin.com/in/revanth-boina"><img width="100%" src="./assets/community-banner.svg" alt="President, Unstop Igniters Club"/></a>
 
 <img width="100%" src="./assets/divider.svg" alt=""/>
 
 <!-- 7. FOOTER -->
-<img width="100%" src="./assets/footer-quote.svg" alt="Build. Automate. Lead. Repeat."/>
+<a href="mailto:revanth_boina@srmap.edu.in"><img width="100%" src="./assets/footer-quote.svg" alt="Build. Automate. Lead. Repeat."/></a>
 
 <br/>
 
